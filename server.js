@@ -10,13 +10,13 @@ app.use(express.json());
 const { Telegraf } = require('telegraf');
 
 // ТОКЕН БОТА ДЛЯ УВЕДОМЛЕНИЙ
-const NOTIFY_BOT_TOKEN = '8662750003:AAE95BpkXnQe1LaeAzGfM-KH_O1NvSJ2nsY';
+const NOTIFY_BOT_TOKEN = process.env.NOTIFY_BOT_TOKEN;
 
 // ID чата (твой Telegram ID)
-const CHAT_ID = '8395485499';
+const CHAT_ID = process.env.CHAT_ID;
 
 // ТОКЕН БОТА-МАГАЗИНА (основного, через который клиент открывает магазин)
-const MAIN_BOT_TOKEN = '8937739336:AAEu8NEvHIP7CrPIHpY7hTAMfMMkpj_cR2Y';
+const MAIN_BOT_TOKEN = process.env.MAIN_BOT_TOKEN;
 
 // ID КАНАЛА
 const CHANNEL_ID = '-1003640998264';
