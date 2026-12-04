@@ -1259,25 +1259,19 @@
             return 'browser_user';
         }
 
+        // ===== ИСПРАВЛЕННАЯ ПРОВЕРКА ПОДПИСКИ =====
         async function checkSubscription() {
             const storeContent = document.getElementById('store-content');
             const subscriptionRequired = document.getElementById('subscription-required');
 
-            if (isBrowser()) {
-                console.log('🌐 Браузер — показываем магазин без проверки');
-                storeContent.style.display = 'block';
-                subscriptionRequired.style.display = 'none';
-                await loadProductsWithRetry();
-                loadCashback();
-                initBanners();
-                return;
-            }
-
             try {
                 const userId = getUserId();
-                const response = await fetch(`/api/check-subscription/${userId}`);
+                // Добавляем случайный параметр, чтобы браузер не кэшировал результат
+                const response = await fetch(`/api/check-subscription/${userId}?t=${Date.now()}`);
                 const data = await response.json();
+                
                 console.log('🔍 Статус подписки:', data);
+                
                 if (data.subscribed) {
                     storeContent.style.display = 'block';
                     subscriptionRequired.style.display = 'none';
@@ -1289,14 +1283,13 @@
                     subscriptionRequired.style.display = 'block';
                 }
             } catch (error) {
+                // Если произошла ошибка сети или бот не админ — БЛОКИРУЕМ доступ
                 console.error('❌ Ошибка проверки:', error);
-                storeContent.style.display = 'block';
-                subscriptionRequired.style.display = 'none';
-                await loadProductsWithRetry();
-                loadCashback();
-                initBanners();
+                storeContent.style.display = 'none';
+                subscriptionRequired.style.display = 'block';
             }
         }
+        // =========================================
 
         // ===== ЗАГРУЗКА ТОВАРОВ С ПОВТОРНЫМИ ПОПЫТКАМИ =====
         async function loadProductsWithRetry(maxAttempts = 3) {
@@ -1788,20 +1781,6 @@
         } else {
             initApp();
         }
-
-        // Страховка: если через 1.5 секунды магазин всё ещё скрыт, принудительно показываем его
-        setTimeout(() => {
-            const store = document.getElementById('store-content');
-            if (store && store.style.display === 'none') {
-                console.log("⚠️ Принудительный запуск магазина (страховка)");
-                store.style.display = 'block';
-                document.getElementById('subscription-required').style.display = 'none';
-                loadProductsWithRetry();
-                loadCashback();
-                initBanners();
-            }
-        }, 1500);
-        // ========================================================
     </script>
 </body>
 </html>

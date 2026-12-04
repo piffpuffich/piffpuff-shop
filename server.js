@@ -33,12 +33,12 @@ function readCounter() {
         if (fs.existsSync(COUNTER_FILE)) {
             const data = fs.readFileSync(COUNTER_FILE, 'utf8');
             const json = JSON.parse(data);
-            return json.lastOrderNumber || 2111;
+            return json.lastOrderNumber || 2180;
         }
     } catch (error) {
         console.error('❌ Ошибка чтения счётчика:', error.message);
     }
-    return 2111;
+    return 2180;
 }
 
 function saveCounter(value) {
@@ -273,9 +273,13 @@ app.get('/api/check-subscription/:userId', async (req, res) => {
     const userId = req.params.userId;
     console.log(`🔍 Проверяем подписку пользователя ${userId} на канал ${CHANNEL_ID}`);
 
+    // Отключаем кэширование ответа браузером
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+
     try {
         const response = await fetch(
-            `https://api.telegram.org/bot${MAIN_BOT_TOKEN}/getChatMember?chat_id=${CHANNEL_ID}&user_id=${userId}`
+            `https://api.telegram.org/bot${MAIN_BOT_TOKEN}/getChatMember?chat_id=${CHANNEL_ID}&user_id=${userId}`,
+            { cache: 'no-store' } // Запрещаем кэшировать в Node.js
         );
         const data = await response.json();
 
