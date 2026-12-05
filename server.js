@@ -33,12 +33,12 @@ function readCounter() {
         if (fs.existsSync(COUNTER_FILE)) {
             const data = fs.readFileSync(COUNTER_FILE, 'utf8');
             const json = JSON.parse(data);
-            return json.lastOrderNumber || 2180;
+            return json.lastOrderNumber || 2211;
         }
     } catch (error) {
         console.error('❌ Ошибка чтения счётчика:', error.message);
     }
-    return 2180;
+    return 2211;
 }
 
 function saveCounter(value) {

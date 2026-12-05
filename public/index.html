@@ -169,10 +169,10 @@
             transform: scale(1.2);
         }
 
-        /* ===== НОВЫЕ КНОПКИ (РОЗЫГРЫШ И АКЦИЯ) ===== */
+        /* ===== КНОПКА АКЦИЯ ===== */
         .promo-buttons {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr; /* Одна колонка на всю ширину */
             gap: 12px;
             padding: 0 10px;
             margin-bottom: 20px;
@@ -196,12 +196,11 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
+            max-width: 280px;
+            width: 100%;
+            margin: 0 auto;
         }
         .promo-btn:active { transform: scale(0.96); }
-        .promo-btn.giveaway {
-            color: var(--neon-green);
-            border-color: rgba(57, 255, 20, 0.3);
-        }
         .promo-btn.promo {
             color: #ff4d4d;
             border-color: rgba(255, 77, 77, 0.3);
@@ -886,57 +885,6 @@
             font-weight: 500;
             color: #ff4d4d;
         }
-
-        /* ===== СТИЛИ ДЛЯ РОЗЫГРЫША ===== */
-        .giveaway-content {
-            font-size: 14px;
-            line-height: 1.6;
-            color: rgba(255,255,255,0.85);
-        }
-        .giveaway-content h3 {
-            color: var(--neon-green);
-            margin-bottom: 12px;
-            font-size: 16px;
-            text-align: center;
-        }
-        .giveaway-content .highlight-text {
-            color: var(--neon-green);
-            font-weight: 700;
-        }
-        .giveaway-content .gift-block {
-            margin: 16px 0;
-            padding: 12px;
-            background: rgba(255,255,255,0.03);
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.06);
-        }
-        .giveaway-content .gift-title {
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 8px;
-            display: block;
-        }
-        .giveaway-content ul {
-            list-style-type: none;
-            padding-left: 5px;
-        }
-        .giveaway-content li {
-            margin-bottom: 4px;
-            padding-left: 20px;
-            position: relative;
-        }
-        .giveaway-content li::before {
-            content: '🏆';
-            position: absolute;
-            left: 0;
-            font-size: 12px;
-        }
-        .giveaway-content .footer-text {
-            text-align: center;
-            margin-top: 20px;
-            font-weight: 500;
-            color: var(--neon-green);
-        }
     </style>
 </head>
 <body>
@@ -971,9 +919,8 @@
 
             <div id="mainPage" class="page-visible page-transition">
                 
-                <!-- НОВЫЕ КНОПКИ РОЗЫГРЫШ И АКЦИЯ -->
+                <!-- КНОПКА АКЦИЯ НА ВСЮ ШИРИНУ -->
                 <div class="promo-buttons">
-                    <button class="promo-btn giveaway" onclick="openGiveaway()">🎁 РОЗЫГРЫШ <span class="arrow">›</span></button>
                     <button class="promo-btn promo" onclick="openPromo()">🔥 АКЦИЯ <span class="arrow">›</span></button>
                 </div>
 
@@ -1107,61 +1054,6 @@
         </div>
         <!-- ====================================== -->
 
-        <!-- ===== МОДАЛКА РОЗЫГРЫШ ===== -->
-        <div class="modal-overlay hidden" id="giveawayModal">
-            <div class="modal-content" style="padding-bottom: 30px;">
-                <div class="modal-header">
-                    <button class="modal-close" onclick="closeGiveaway()">✕</button>
-                </div>
-                <div class="giveaway-content">
-                    <h3>🎄 PIFF&PUFF ЗАПУСКАЕТ САМЫЙ МАСШТАБНЫЙ НОВОГОДНИЙ РОЗЫГРЫШ! 🎁</h3>
-                    
-                    <p style="text-align: center; font-size: 18px; font-weight: 800; color: var(--neon-green); margin: 16px 0;">
-                        🏆 ПРИЗОВОЙ ФОНД - 500 000 ₸!
-                    </p>
-                    
-                    <p>В этом году мы решили устроить настоящий праздник и подготовили целых 10 призовых мест!</p>
-
-                    <div class="gift-block">
-                        <span class="gift-title">🏆 СПИСОК ПРИЗОВ:</span>
-                        <ul>
-                            <li style="font-weight: 700; color: #FFD700;">🥇 1 МЕСТО - Apple Watch SE</li>
-                            <li style="font-weight: 700; color: #C0C0C0;">🥈 2 МЕСТО - Apple AirPods Pro</li>
-                            <li style="font-weight: 700; color: #CD7F32;">🥉 3 МЕСТО - подарочный набор от Piff&Puff на сумму 100 000 ₸</li>
-                            <li>🎁 4 МЕСТО - подарочный набор от Piff&Puff на сумму 50 000 ₸</li>
-                            <li>🎁 5 МЕСТО - подарочный набор от Piff&Puff на сумму 30 000 ₸</li>
-                            <li>💰 6 МЕСТО - 15 000 ₸ на баланс в боте</li>
-                            <li>💰 7 МЕСТО - 15 000 ₸ на баланс в боте</li>
-                            <li>💰 8 МЕСТО - 10 000 ₸ на баланс в боте</li>
-                            <li>💰 9 МЕСТО - 10 000 ₸ на баланс в боте</li>
-                            <li>💰 10 МЕСТО - 10 000 ₸ на баланс в боте</li>
-                        </ul>
-                    </div>
-
-                    <p style="margin-top: 12px; font-weight: 700; color: #fff;">📋 УСЛОВИЯ РОЗЫГРЫША</p>
-                    <ul>
-                        <li>В розыгрыше участвуют клиенты, оформившие заказ на сумму от 13 000 ₸.</li>
-                        <li>После получения заказа менеджер отправит вам индивидуальный номер билета.</li>
-                        <li>Чем больше заказов - тем больше билетов и шансов оказаться среди победителей!</li>
-                    </ul>
-
-                    <p style="margin-top: 12px; font-weight: 700; color: #fff;">🎲 КАК БУДУТ ОПРЕДЕЛЯТЬСЯ ПОБЕДИТЕЛИ?</p>
-                    <p>Все победившие номера билетов будут опубликованы в итогах розыгрыша.</p>
-                    <p>Победители будут определены случайным образом с помощью сервиса генерации случайных чисел. Всё прозрачно и честно!</p>
-
-                    <p style="margin-top: 12px; font-weight: 700; color: #fff;">📅 ДАТЫ ПРОВЕДЕНИЯ</p>
-                    <ul>
-                        <li>Начало розыгрыша: 1 декабря 2026 года</li>
-                        <li>Завершение: 31 декабря 2026 года</li>
-                        <li>Объявление результатов: 1 января 2027 года</li>
-                    </ul>
-
-                    <p class="footer-text">❤️ PIFF&PUFF желает всем удачи!<br>Пусть Новый год начнётся с приятных подарков, крутых эмоций и больших побед!<br><br>С НАСТУПАЮЩИМ НОВЫМ ГОДОМ! 🎄</p>
-                </div>
-            </div>
-        </div>
-        <!-- ====================================== -->
-
         <div class="toast" id="toast">✅ Товар добавлен</div>
     </div>
 
@@ -1174,7 +1066,7 @@
     </div>
 
     <script>
-        const banners = ['https://i.ibb.co.com/s7cxZdX/banner-rozigrish.png','https://i.ibb.co.com/Jw72VWPs/banner-podarkii.png'];
+        const banners = ['https://i.ibb.co.com/Jw72VWPs/banner-podarkii.png'];
         let products = [], cart = [], currentCategory = '', userBonusBalance = 0, currentBanner = 0, bannerInterval = null;
         let isLoadingProducts = false;
         let productsLoaded = false;
@@ -1210,22 +1102,13 @@
         }
         // ======================================
 
-        // ===== ФУНКЦИИ ДЛЯ НОВЫХ КНОПОК =====
-        function openGiveaway() {
-            document.getElementById('giveawayModal').classList.remove('hidden');
-        }
-        function closeGiveaway() {
-            document.getElementById('giveawayModal').classList.add('hidden');
-        }
+        // ===== ФУНКЦИИ ДЛЯ АКЦИИ =====
         function openPromo() {
             document.getElementById('promoModal').classList.remove('hidden');
         }
         function closePromo() {
             document.getElementById('promoModal').classList.add('hidden');
         }
-        document.getElementById('giveawayModal')?.addEventListener('click', function(e) {
-            if (e.target === this) closeGiveaway();
-        });
         document.getElementById('promoModal')?.addEventListener('click', function(e) {
             if (e.target === this) closePromo();
         });
@@ -1393,7 +1276,6 @@
             document.getElementById('cartModal')?.classList.add('hidden');
             document.getElementById('cashbackModal')?.classList.add('hidden');
             document.getElementById('promoModal')?.classList.add('hidden');
-            document.getElementById('giveawayModal')?.classList.add('hidden');
             document.getElementById('productModal')?.classList.remove('open');
 
             // Возвращаемся на главную страницу с категориями
@@ -1410,7 +1292,7 @@
         }
         // ======================================================
 
-        // ===== БАННЕР ПОДАРКОВ (с учётом списанных бонусов) =====
+        // ===== БАННЕР ПОДАРКОВ (без розыгрыша, макс подарок от 10 000) =====
         function updateGiftBanner() {
             const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
             const delivery = subtotal < 10000 ? 1000 : 0;
@@ -1447,17 +1329,10 @@
                     <div style="font-size: 12px; opacity: 0.8;">Ещё <span class="highlight">${remaining} тг</span> до подарка <span class="highlight">"Никотиновые паучи WAKA"</span></div>
                 `;
                 banner.classList.add('available');
-            } else if (effectiveTotal >= 10000 && effectiveTotal < 13000) {
-                const remaining = 13000 - effectiveTotal;
-                html = `
-                    <div style="margin-bottom: 4px;">Вам доступны подарки <span class="highlight">"Сладости"</span>, <span class="highlight">"Напиток"</span> и <span class="highlight">"Никотиновые паучи WAKA"</span></div>
-                    <div style="font-size: 12px; opacity: 0.8;">Ещё <span class="highlight">${remaining} тг</span> до участия в розыгрыше</div>
-                `;
-                banner.classList.add('available');
             } else {
+                // От 10 000 и выше - все подарки доступны, розыгрыш убран
                 html = `
                     <div style="margin-bottom: 4px;">Вам доступны подарки <span class="highlight">"Сладости"</span>, <span class="highlight">"Напиток"</span> и <span class="highlight">"Никотиновые паучи WAKA"</span></div>
-                    <div style="font-size: 12px; opacity: 0.8;">А также вы становитесь участником Новогоднего розыгрыша от Piff&Puff! Всю информацию о розыгрыше читай на главной странице магазина.</div>
                 `;
                 banner.classList.add('available');
             }
